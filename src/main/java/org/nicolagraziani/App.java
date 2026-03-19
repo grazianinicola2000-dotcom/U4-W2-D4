@@ -21,6 +21,18 @@ public class App {
         Customer c4 = newCustomer();
         Customer c5 = newCustomer();
 
+        Supplier<ArrayList<Product>> productsConstructor = () -> {
+            ArrayList<Product> products = new ArrayList<>();
+            Random random = new Random();
+            Faker faker = new Faker(Locale.ITALIAN);
+            for (int i = 0; i < 20; i++) {
+                products.add(new Product(faker.commerce().productName(), "books", Math.round(ThreadLocalRandom.current().nextDouble(80, 120) * 100.0) / 100.0));
+                products.add(new Product(faker.commerce().productName(), "baby", Math.round(ThreadLocalRandom.current().nextDouble(80, 120) * 100.0) / 100.0));
+                products.add(new Product(faker.commerce().productName(), "boys", Math.round(ThreadLocalRandom.current().nextDouble(80, 120) * 100.0) / 100.0));
+            }
+            return products;
+        };
+
         Supplier<ArrayList<Order>> orders = () -> {
             ArrayList<Order> orders1 = new ArrayList<>();
             for (int i = 0; i < 100; i++) {
@@ -45,12 +57,29 @@ public class App {
 //        });
 
         //EXERCISE 2
-        Map<Customer, Double> totalSpent = orders.get().stream().collect(Collectors.groupingBy(Order::getCustomer, Collectors.summingDouble(Order::calculateTotal)));
-        System.out.println("ESERCIZIO 2");
-        totalSpent.forEach((customer, total) -> {
-            System.out.println("Cliente: " + customer);
-            System.out.println("Spesa totale: " + total);
+//        Map<Customer, Double> totalSpent = orders.get().stream().collect(Collectors.groupingBy(Order::getCustomer, Collectors.summingDouble(Order::calculateTotal)));
+//        System.out.println("ESERCIZIO 2");
+//        totalSpent.forEach((customer, total) -> {
+//            System.out.println("Cliente: " + customer);
+//            System.out.println("Spesa totale: " + total);
+//
+//        });
 
+        //EXERCISE 3
+//        List<Product> mostExpensiveProducts = productsConstructor.get().stream().sorted(Comparator.comparing(Product::getPrice).reversed()).limit(10).toList();
+//        System.out.println("EXERCISE 3");
+//        mostExpensiveProducts.forEach(System.out::println);
+
+        //EXERCISE 4
+//        double avaregeOrderPrice = orders.get().stream().collect(Collectors.averagingDouble(Order::calculateTotal));
+//        System.out.println("La spesa media degli ordini è di: " + avaregeOrderPrice + "$");
+
+        //EXERCISE 5
+        Map<String, Double> totalByCategory = productsConstructor.get().stream().collect(Collectors.groupingBy(Product::getCategory, Collectors.summingDouble(Product::getPrice)));
+        System.out.println("EXERCISE 5");
+        totalByCategory.forEach((category, total) -> {
+            System.out.println("Categoria: " + category);
+            System.out.println("Totale: " + total);
         });
     }
 
